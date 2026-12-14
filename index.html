@@ -71,7 +71,9 @@
     letter-spacing: -0.01em;
     margin: 0 0 10px;
   }
-  .role { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+  .role { color: var(--muted); font-size: 18px; margin: 0; }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+  .photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--rule); }
   .bio p { margin: 0 0 16px; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 26px 0 0; padding: 0; list-style: none; }
   .links a {
@@ -126,6 +128,8 @@
   @media (max-width: 520px) {
     header { padding-top: 48px; }
     nav .name { display: none; }
+    .intro { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+    .photo { width: 120px; height: 120px; }
   }
 </style>
 </head>
@@ -147,8 +151,13 @@
 <main class="wrap" id="top">
 
   <header>
-    <h1>Divya Anand Sinha</h1>
-    <p class="role">Research Engineer, Bespoke Labs</p>
+    <div class="intro">
+      <div>
+        <h1>Divya Anand Sinha</h1>
+        <p class="role">Research Engineer, Bespoke Labs</p>
+      </div>
+      <img class="photo" src="profile.jpg" alt="Divya Anand Sinha" width="150" height="150">
+    </div>
 
     <div class="bio">
       <p>
