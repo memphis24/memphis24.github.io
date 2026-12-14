@@ -8,26 +8,38 @@
 <meta property="og:title" content="Divya Anand Sinha">
 <meta property="og:description" content="Research engineer working on evaluation of LLMs and agents, and privacy in graph learning.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f3a5f'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' fill='white' text-anchor='middle'>DS</text></svg>">
+<meta property="og:url" content="https://divyaanands.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2314305c'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' fill='white' text-anchor='middle'>DS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fdfdfb;
-    --text: #22262b;
-    --muted: #666d76;
-    --rule: #e4e4de;
-    --accent: #1f3a5f;
-    --link: #1d4f91;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bg: #ffffff;
+    --panel: #f6f7f9;
+    --text: #1a1f27;
+    --body: #3a424e;
+    --muted: #6b7482;
+    --rule: #e3e6eb;
+    --accent: #14305c;
+    --link: #1a4fa0;
+    --chip-bg: #eef2f8;
+    --chip-text: #14305c;
+    --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15181c;
-      --text: #e3e5e8;
-      --muted: #9aa1ab;
-      --rule: #2b3037;
-      --accent: #a9c4e8;
-      --link: #8fb8ee;
+      --bg: #0f1216;
+      --panel: #161a20;
+      --text: #eceef1;
+      --body: #c3c8d0;
+      --muted: #8a93a0;
+      --rule: #262c35;
+      --accent: #9dbcec;
+      --link: #8db4f0;
+      --chip-bg: #1b2433;
+      --chip-text: #b7cdf0;
     }
   }
   * { box-sizing: border-box; }
@@ -35,142 +47,171 @@
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
+    color: var(--body);
     font-family: var(--sans);
-    font-size: 16.5px;
+    font-size: 15.5px;
     line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    border-top: 4px solid var(--accent);
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--rule);
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 36px 72px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    column-gap: 72px;
   }
-  nav .wrap {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; flex-wrap: wrap;
-    padding-top: 14px; padding-bottom: 14px;
-  }
-  nav .name { font-family: var(--serif); font-size: 18px; color: var(--text); font-weight: 600; }
-  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; font-size: 14.5px; }
-  nav ul a { color: var(--muted); }
-  nav ul a:hover { color: var(--text); text-decoration: none; }
 
-  header { padding: 72px 0 8px; }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(34px, 6vw, 46px);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin: 0 0 10px;
-  }
-  .role { color: var(--muted); font-size: 18px; margin: 0; }
-  .intro { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
-  .photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--rule); }
-  .bio p { margin: 0 0 16px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .links a {
-    display: inline-block;
-    padding: 6px 14px;
+  /* Sidebar */
+  aside { position: sticky; top: 48px; align-self: start; }
+  .photo {
+    display: block;
+    width: 100%; height: auto;
+    border-radius: 4px;
     border: 1px solid var(--rule);
-    border-radius: 999px;
-    font-size: 14.5px;
-    color: var(--text);
   }
-  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  section { padding-top: 56px; scroll-margin-top: 40px; }
-  h2 {
+  .name {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 25px;
-    margin: 0 0 22px;
-    padding-bottom: 10px;
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 24px 0 6px;
+  }
+  .role { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .role span { display: block; }
+  .links { list-style: none; margin: 22px 0 0; padding: 20px 0 0; border-top: 1px solid var(--rule); }
+  .links li { margin-bottom: 9px; }
+  .links a { display: inline-flex; align-items: center; gap: 11px; color: var(--body); font-size: 14.5px; }
+  .links a:hover { color: var(--link); text-decoration: none; }
+  .links svg { width: 16px; height: 16px; fill: var(--accent); flex-shrink: 0; }
+
+  /* Main */
+  nav { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 30px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+  nav a { color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  .lead {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--text);
+    margin: 0 0 18px;
+  }
+  .bio p { margin: 0 0 14px; }
+
+  section { margin-top: 52px; scroll-margin-top: 28px; }
+  h2 {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--rule);
   }
 
-  .pub { margin: 0 0 26px; }
-  .pub .title { font-weight: 600; font-size: 17.5px; line-height: 1.4; display: block; margin-bottom: 4px; }
-  .pub .authors { margin: 0; }
-  .pub .authors .me { font-weight: 600; }
-  .pub .venue { margin: 0; color: var(--muted); font-style: italic; }
-  .pub .summary { margin: 8px 0 0; font-size: 15.5px; }
-  .pub .tags { margin: 8px 0 0; font-size: 14.5px; }
-  .pub .tags a + a::before { content: "·"; color: var(--muted); margin: 0 8px; display: inline-block; }
-  .note { color: var(--muted); font-size: 14px; margin: -8px 0 0; }
-
-  .item { margin: 0 0 28px; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .item-head h3 { margin: 0; font-size: 17.5px; font-weight: 600; }
-  .item-head .date { color: var(--muted); font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .item .sub { margin: 0; color: var(--muted); }
-  .item p.desc { margin: 8px 0 0; font-size: 15.5px; }
-  .item ul { margin: 8px 0 0; padding-left: 20px; font-size: 15.5px; }
-  .item li { margin-bottom: 4px; }
-
-  .compact .item { margin-bottom: 16px; }
-
-  footer {
-    margin-top: 72px;
-    padding: 28px 0 48px;
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 14px;
+  .entry {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    column-gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
   }
+  .entry:last-of-type { border-bottom: 0; }
+  .meta { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .chip {
+    display: inline-block;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    color: var(--chip-text);
+    background: var(--chip-bg);
+    border-radius: 3px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .entry h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .entry h3 a { color: inherit; }
+  .entry h3 a:hover { color: var(--link); }
+  .entry .sub { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+  .entry .authors { margin: 4px 0 0; font-size: 14.5px; }
+  .entry .authors .me { font-weight: 600; color: var(--text); }
+  .entry .desc { margin: 8px 0 0; font-size: 14.5px; }
+  .entry ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; }
+  .entry li { margin-bottom: 3px; }
+  .entry li::marker { color: var(--muted); }
+  .entry .more { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; }
+  .entry .more a::after { content: " \2192"; }
+  .tight .entry { padding: 13px 0; }
+  .note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-  @media (max-width: 520px) {
-    header { padding-top: 48px; }
-    nav .name { display: none; }
-    .intro { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
-    .photo { width: 120px; height: 120px; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; padding: 36px 22px 56px; }
+    aside {
+      position: static; margin-bottom: 32px;
+      display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 20px; align-items: center;
+    }
+    .photo { grid-row: span 2; }
+    .name { margin-top: 0; font-size: 24px; }
+    .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; padding-top: 16px; }
+    .lead { font-size: 19px; }
+  }
+  @media (max-width: 560px) {
+    .entry { grid-template-columns: 1fr; row-gap: 6px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="name" href="#top">Divya Anand Sinha</a>
-    <ul>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#projects">Projects</a></li>
-    </ul>
-  </div>
-</nav>
+<div class="page">
 
-<main class="wrap" id="top">
-
-  <header>
-    <div class="intro">
-      <div>
-        <h1>Divya Anand Sinha</h1>
-        <p class="role">Research Engineer, Bespoke Labs</p>
-      </div>
-      <img class="photo" src="profile.jpg" alt="Divya Anand Sinha" width="150" height="150">
+  <aside>
+    <img class="photo" src="profile.jpg" alt="Divya Anand Sinha" width="460" height="530">
+    <div>
+      <h1 class="name">Divya Anand Sinha</h1>
+      <p class="role"><span>Research Engineer</span><span>Bespoke Labs</span></p>
     </div>
+    <ul class="links">
+      <li><a href="mailto:sinha.divyaanand@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=kx0_7ei85nMC&amp;hl=en">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>Google Scholar</a></li>
+      <li><a href="https://openreview.net/profile?id=~Divya_Anand_Sinha1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>OpenReview</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <nav>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#projects">Projects</a>
+    </nav>
 
     <div class="bio">
-      <p>
-        I work on evaluating large language models and AI agents. At Bespoke Labs I build
-        benchmarks and data pipelines for long-horizon software engineering tasks, along with
-        the quality checks that keep those evaluations fair and resistant to reward hacking.
+      <p class="lead">
+        I work on evaluating large language models and AI agents.
       </p>
       <p>
-        I received my M.S. in Computer Science from the University of California, Irvine, where I
-        studied privacy in federated graph learning with
-        <a href="https://openreview.net/profile?id=~Yanning_Shen1">Prof. Yanning Shen</a>
-        and the decision-making behavior of language models with Prof. Richard Futrell.
-        Before graduate school I spent three years at Apple on the Maps site reliability team.
+        At <a href="https://bespokelabs.ai/">Bespoke Labs</a> I build benchmarks and data
+        pipelines for long-horizon software engineering tasks, along with the quality checks
+        that keep those evaluations fair and resistant to reward hacking.
+      </p>
+      <p>
+        I received my M.S. in Computer Science from the University of California, Irvine, where
+        I studied privacy in federated graph learning with
+        <a href="https://openreview.net/profile?id=~Yanning_Shen1">Prof. Yanning Shen</a> and
+        the decision-making behavior of language models with Prof. Richard Futrell. Before
+        graduate school I spent three years at Apple on the Maps site reliability team.
       </p>
       <p>
         My interests include LLM and agent evaluation, privacy in machine learning, and graph
@@ -179,143 +220,178 @@
       </p>
     </div>
 
-    <ul class="links">
-      <li><a href="https://scholar.google.com/citations?user=kx0_7ei85nMC&amp;hl=en">Google Scholar</a></li>
-      <li><a href="mailto:sinha.divyaanand@gmail.com">Email</a></li>
-      <li><a href="https://openreview.net/profile?id=~Divya_Anand_Sinha1">OpenReview</a></li>
-    </ul>
-  </header>
+    <section id="publications">
+      <h2>Publications</h2>
 
-  <section id="publications">
-    <h2>Publications</h2>
-
-    <div class="pub">
-      <a class="title" href="https://openreview.net/forum?id=a0mLrqkWyx">Gradient Inversion Attack on Graph Neural Networks</a>
-      <p class="authors"><span class="me">Divya Anand Sinha</span>, Yezi Liu, Ruijie Du, Athina Markopoulou, Yanning Shen</p>
-      <p class="venue">Transactions on Machine Learning Research (TMLR), 2025</p>
-      <p class="summary">
-        Studies whether private graph data can be recovered from the gradients shared in federated
-        graph learning, and how susceptibility varies across GNN frameworks such as GCN and
-        GraphSAGE and across graph structures.
-      </p>
-      <p class="tags"><a href="https://openreview.net/forum?id=a0mLrqkWyx">Paper</a></p>
-    </div>
-
-    <div class="pub">
-      <a class="title" href="https://aclanthology.org/2023.findings-emnlp.241/">Exploring the Sensitivity of LLMs' Decision-Making Capabilities: Insights from Prompt Variations and Hyperparameters</a>
-      <p class="authors">Manikanta Loya*, <span class="me">Divya Anand Sinha</span>*, Richard Futrell</p>
-      <p class="venue">Findings of the Association for Computational Linguistics: EMNLP 2023</p>
-      <p class="summary">
-        Examines how prompts and sampling hyperparameters change LLM behavior on the Horizon
-        decision-making task. With simple prompt adjustments, language models show a human-like
-        exploration–exploitation tradeoff, contrary to earlier findings.
-      </p>
-      <p class="tags"><a href="https://aclanthology.org/2023.findings-emnlp.241/">Paper</a></p>
-    </div>
-
-    <p class="note">* Equal contribution</p>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="item">
-      <div class="item-head"><h3>Bespoke Labs</h3><span class="date">Jul 2026 – Present</span></div>
-      <p class="sub">Research Engineer</p>
-      <ul>
-        <li>Develop DeepSWE-style benchmarks that assess agents on multi-step software engineering work: code understanding, debugging, planning and implementation.</li>
-        <li>Design data pipelines that generate long-horizon coding tasks for training and evaluating software engineering agents.</li>
-        <li>Build AI-driven rubrics and automated quality control to detect reward hacking and reduce grader inconsistency.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Labelbox</h3><span class="date">Dec 2024 – Present</span></div>
-      <p class="sub">Senior Machine Learning Engineer</p>
-      <ul>
-        <li>Designed and expanded Model Foundry, a unified inference layer across dozens of open-source and proprietary frontier models, with pluggable MCP endpoints for tool-using workflows.</li>
-        <li>Built evaluation pipelines for new benchmarks, stress tests and multimodal evals covering reasoning, coding, vision-language understanding and agentic behavior.</li>
-        <li>Led research-driven dataset creation, including annotation protocols and scoring methodologies adopted across major customer deployments.</li>
-        <li>Created <a href="https://labelbox.com/leaderboards/">Labelbox Leaderboards</a> for comparing frontier models across text, code, vision, audio and agentic tasks.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Uno.ai</h3><span class="date">Aug 2023 – Dec 2024</span></div>
-      <p class="sub">Machine Learning Engineer</p>
-      <ul>
-        <li>Built zero-shot and few-shot summarization, tag extraction, and retrieval-augmented document Q&amp;A with open-source LLMs.</li>
-        <li>Developed ReAct-based agents for query translation and keyword search, and document layout parsing with computer vision models.</li>
-        <li>Fine-tuned and deployed LLMs using parameter-efficient methods such as LoRA.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Apple</h3><span class="date">Jul 2018 – Jul 2021</span></div>
-      <p class="sub">Software Engineer, Apple Maps SRE</p>
-      <ul>
-        <li>Developed a Kubernetes-based PaaS for Apple Maps and migrated applications onto it, enabling self-healing and auto-scaling.</li>
-        <li>Built a dependency health monitoring application with one-click auto-debugging that cut troubleshooting time from an hour to under a minute.</li>
-        <li>Wrote a telemetry service in Go that collects application metrics for Maps services.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-
-    <div class="item">
-      <div class="item-head"><h3>University of California, Irvine</h3><span class="date">2023</span></div>
-      <p class="sub">M.S. in Computer Science (Machine Learning)</p>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Birla Institute of Technology and Science, Pilani</h3><span class="date">2018</span></div>
-      <p class="sub">B.E. (Hons.) in Electronics and Instrumentation</p>
-    </div>
-  </section>
-
-  <section id="teaching">
-    <h2>Teaching</h2>
-    <div class="compact">
-      <div class="item">
-        <div class="item-head"><h3>Introduction to Artificial Intelligence (CS 171)</h3><span class="date">Fall 2022</span></div>
-        <p class="sub">Teaching Assistant, UC Irvine. Led weekly discussion sections for a class of more than 200 students.</p>
+      <div class="entry">
+        <div class="meta"><span class="chip">TMLR 2025</span></div>
+        <div>
+          <h3><a href="https://openreview.net/forum?id=a0mLrqkWyx">Gradient Inversion Attack on Graph Neural Networks</a></h3>
+          <p class="authors"><span class="me">Divya Anand Sinha</span>, Yezi Liu, Ruijie Du, Athina Markopoulou, Yanning Shen</p>
+          <p class="sub">Transactions on Machine Learning Research</p>
+          <p class="desc">
+            Studies whether private graph data can be recovered from the gradients shared in
+            federated graph learning, and how susceptibility varies across GNN frameworks such
+            as GCN and GraphSAGE and across graph structures.
+          </p>
+          <p class="more"><a href="https://openreview.net/forum?id=a0mLrqkWyx">Paper</a></p>
+        </div>
       </div>
-      <div class="item">
-        <div class="item-head"><h3>Entrepreneurship (CS 295)</h3><span class="date">Winter 2023</span></div>
-        <p class="sub">Teaching Assistant, UC Irvine. Mentored students on prototyping and product development.</p>
+
+      <div class="entry">
+        <div class="meta"><span class="chip">EMNLP 2023</span></div>
+        <div>
+          <h3><a href="https://aclanthology.org/2023.findings-emnlp.241/">Exploring the Sensitivity of LLMs' Decision-Making Capabilities: Insights from Prompt Variations and Hyperparameters</a></h3>
+          <p class="authors">Manikanta Loya*, <span class="me">Divya Anand Sinha</span>*, Richard Futrell</p>
+          <p class="sub">Findings of the Association for Computational Linguistics: EMNLP 2023</p>
+          <p class="desc">
+            Examines how prompts and sampling hyperparameters change LLM behavior on the Horizon
+            decision-making task. With simple prompt adjustments, language models show a
+            human-like exploration–exploitation tradeoff, contrary to earlier findings.
+          </p>
+          <p class="more"><a href="https://aclanthology.org/2023.findings-emnlp.241/">Paper</a></p>
+        </div>
       </div>
-      <div class="item">
-        <div class="item-head"><h3>Game Design (ICS 166)</h3><span class="date">Spring 2023</span></div>
-        <p class="sub">Teaching Assistant, UC Irvine. Mentored and graded student game projects built in Unity.</p>
+
+      <p class="note">* Equal contribution</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="meta">Jul 2026 – Present</div>
+        <div>
+          <h3>Research Engineer</h3>
+          <p class="sub">Bespoke Labs</p>
+          <ul>
+            <li>Develop DeepSWE-style benchmarks that assess agents on multi-step software engineering work: code understanding, debugging, planning and implementation.</li>
+            <li>Design data pipelines that generate long-horizon coding tasks for training and evaluating software engineering agents.</li>
+            <li>Build AI-driven rubrics and automated quality control to detect reward hacking and reduce grader inconsistency.</li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
+      <div class="entry">
+        <div class="meta">Dec 2024 – Present</div>
+        <div>
+          <h3>Senior Machine Learning Engineer</h3>
+          <p class="sub">Labelbox</p>
+          <ul>
+            <li>Designed and expanded Model Foundry, a unified inference layer across dozens of open-source and proprietary frontier models, with pluggable MCP endpoints for tool-using workflows.</li>
+            <li>Built evaluation pipelines for new benchmarks, stress tests and multimodal evals covering reasoning, coding, vision-language understanding and agentic behavior.</li>
+            <li>Led research-driven dataset creation, including annotation protocols and scoring methodologies adopted across major customer deployments.</li>
+            <li>Created <a href="https://labelbox.com/leaderboards/">Labelbox Leaderboards</a> for comparing frontier models across text, code, vision, audio and agentic tasks.</li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="item">
-      <div class="item-head"><h3>End-to-End Speech Recognition</h3></div>
-      <p class="desc">A GRU-based speech recognition system trained with CTC on Mozilla's Common Voice English dataset, reaching a 40% label error rate on real-world recordings. Advised by Prof. Sanjay Jha.</p>
-    </div>
+      <div class="entry">
+        <div class="meta">Aug 2023 – Dec 2024</div>
+        <div>
+          <h3>Machine Learning Engineer</h3>
+          <p class="sub">Uno.ai</p>
+          <ul>
+            <li>Built zero-shot and few-shot summarization, tag extraction, and retrieval-augmented document Q&amp;A with open-source LLMs.</li>
+            <li>Developed ReAct-based agents for query translation and keyword search, and document layout parsing with computer vision models.</li>
+            <li>Fine-tuned and deployed LLMs using parameter-efficient methods such as LoRA.</li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="item">
-      <div class="item-head"><h3>Commonsense Transformers for Commonsense Understanding</h3></div>
-      <p class="desc">A qualitative and quantitative evaluation of the pre-trained COMET language model on commonsense tasks, including the dynamic knowledge graphs it generates.</p>
-    </div>
+      <div class="entry">
+        <div class="meta">Jul 2018 – Jul 2021</div>
+        <div>
+          <h3>Software Engineer, Apple Maps SRE</h3>
+          <p class="sub">Apple</p>
+          <ul>
+            <li>Developed a Kubernetes-based PaaS for Apple Maps and migrated applications onto it, enabling self-healing and auto-scaling.</li>
+            <li>Built a dependency health monitoring application with one-click auto-debugging that cut troubleshooting time from an hour to under a minute.</li>
+            <li>Wrote a telemetry service in Go that collects application metrics for Maps services.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <div class="item">
-      <div class="item-head"><h3>One-Class Classification of Sensor Data</h3></div>
-      <p class="desc">A regularized kernel one-class Extreme Learning Machine in MATLAB and Python, with boundary-based and reconstruction-based variants tested on benchmark datasets.</p>
-    </div>
-  </section>
+    <section id="education" class="tight">
+      <h2>Education</h2>
 
-  <footer>
-    © 2026 Divya Anand Sinha
-  </footer>
+      <div class="entry">
+        <div class="meta">2023</div>
+        <div>
+          <h3>M.S. in Computer Science (Machine Learning)</h3>
+          <p class="sub">University of California, Irvine</p>
+        </div>
+      </div>
 
-</main>
+      <div class="entry">
+        <div class="meta">2018</div>
+        <div>
+          <h3>B.E. (Hons.) in Electronics and Instrumentation</h3>
+          <p class="sub">Birla Institute of Technology and Science, Pilani</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaching" class="tight">
+      <h2>Teaching</h2>
+
+      <div class="entry">
+        <div class="meta">Spring 2023</div>
+        <div>
+          <h3>Game Design (ICS 166)</h3>
+          <p class="sub">Teaching Assistant, UC Irvine. Mentored and graded student game projects built in Unity.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta">Winter 2023</div>
+        <div>
+          <h3>Entrepreneurship (CS 295)</h3>
+          <p class="sub">Teaching Assistant, UC Irvine. Mentored students on prototyping and product development.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta">Fall 2022</div>
+        <div>
+          <h3>Introduction to Artificial Intelligence (CS 171)</h3>
+          <p class="sub">Teaching Assistant, UC Irvine. Led weekly discussion sections for a class of more than 200 students.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="tight">
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="meta">Speech</div>
+        <div>
+          <h3>End-to-End Speech Recognition</h3>
+          <p class="sub">A GRU-based speech recognition system trained with CTC on Mozilla's Common Voice English dataset, reaching a 40% label error rate on real-world recordings. Advised by Prof. Sanjay Jha.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta">NLP</div>
+        <div>
+          <h3>Commonsense Transformers for Commonsense Understanding</h3>
+          <p class="sub">A qualitative and quantitative evaluation of the pre-trained COMET language model on commonsense tasks, including the dynamic knowledge graphs it generates.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta">Anomaly detection</div>
+        <div>
+          <h3>One-Class Classification of Sensor Data</h3>
+          <p class="sub">A regularized kernel one-class Extreme Learning Machine in MATLAB and Python, with boundary-based and reconstruction-based variants tested on benchmark datasets.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Divya Anand Sinha</footer>
+  </main>
+
+</div>
 </body>
 </html>
